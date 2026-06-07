@@ -1,0 +1,755 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Supreme Tech - Sistema central integrado para clientes e administraÃ§Ã£o master." />
+  <title>Supreme Tech | Sistema Central</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="crm.css" />
+</head>
+<body class="portal-mode">
+  <section id="portal-screen" class="portal-screen" aria-labelledby="portal-title">
+    <div class="portal-shell">
+      <p class="eyebrow">Supreme Tech</p>
+      <h1 id="portal-title">Sistema Central</h1>
+      <p class="portal-subtitle">Escolha o ambiente de acesso da plataforma.</p>
+      <div class="portal-grid">
+        <button type="button" class="portal-card" onclick="abrirAreaCliente()">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>Painel CamaleÃ£o</span>
+          <small>Acesso do cliente</small>
+        </button>
+        <button type="button" class="portal-card master" onclick="abrirAreaAdmin()">
+          <i class="fa-solid fa-crown"></i>
+          <span>Painel Master</span>
+          <small>AdministraÃ§Ã£o Supreme Tech</small>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div id="client-app" class="platform-area">
+<div id="login-screen" style="display: flex; height: 100vh; justify-content: center; align-items: center; position: relative; overflow: hidden; background: #040912;">
+    <button type="button" class="btn btn-ghost portal-back" onclick="voltarPortal()"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+    <div id="led-background" style="position: absolute; top: 0; left: 0; width: 100%; height: 100vh; z-index: 0; opacity: 0.3;">
+      <div class="led-line" style="position: absolute; width: 1px; height: 100%; background: linear-gradient(to bottom, transparent, rgba(0, 210, 255, 0.2), transparent); left: 20%;"><div class="led-light" style="animation-delay: 1s; animation-duration: 3s;"></div></div>
+      <div class="led-line" style="position: absolute; width: 1px; height: 100%; background: linear-gradient(to bottom, transparent, rgba(0, 210, 255, 0.2), transparent); left: 50%;"><div class="led-light gold" style="animation-delay: 0s; animation-duration: 4s;"></div></div>
+      <div class="led-line" style="position: absolute; width: 1px; height: 100%; background: linear-gradient(to bottom, transparent, rgba(0, 210, 255, 0.2), transparent); left: 80%;"><div class="led-light" style="animation-delay: 2s; animation-duration: 2.5s;"></div></div>
+    </div>
+
+    <div class="login-box" style="background: rgba(7, 16, 30, 0.85); backdrop-filter: blur(20px); padding: 50px 40px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.05); box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(212, 175, 55, 0.2); width: 100%; max-width: 400px; text-align: center; position: relative; z-index: 2;">
+      <img src="https://dummyimage.com/160x60/07101e/d4af37.png&text=Supreme+Tech" alt="Supreme-Tech Logo" class="logo-login" style="width: 160px; height: auto; margin: 0 auto 30px auto; display: block;" onerror="this.style.display='none'">
+      <h2 style="color: #F8F9FA; margin: 0; font-weight: 700; font-family: 'Montserrat', sans-serif; text-transform: uppercase;">Sistema Central</h2>
+      <p style="color: #00D2FF; margin-bottom: 30px; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase;">Acesso Restrito Multi-Tenant</p>
+      
+      <div class="error-msg" id="login-error" style="display: none; color: #ef4444; background: rgba(239,68,68,0.1); padding: 10px; border-radius: 6px; border: 1px solid rgba(239,68,68,0.3); margin-bottom: 15px; font-size: 14px;">Credenciais invÃ¡lidas!</div>
+      
+      <form id="login-form">
+        <div class="input-group" style="margin-bottom: 20px; text-align: left;">
+          <input type="email" id="email" class="form-control" placeholder="E-mail Corporativo" required style="width: 100%; padding: 15px; background: rgba(10, 15, 25, 0.8); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; color: #fff;">
+        </div>
+        <div class="input-group" style="margin-bottom: 20px; text-align: left;">
+          <input type="password" id="senha" class="form-control" placeholder="Senha de Acesso" required style="width: 100%; padding: 15px; background: rgba(10, 15, 25, 0.8); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; color: #fff;">
+        </div>
+        <button type="submit" class="btn btn-primary" style="background: linear-gradient(135deg, #D4AF37, #e6c855); color: #000; border: none; padding: 15px 24px; border-radius: 50px; font-weight: 700; width: 100%; cursor: pointer; text-transform: uppercase;">Iniciar SessÃ£o</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-shell" style="display: none;">
+    <aside class="saas-sidebar" aria-label="Menu principal">
+      <div class="brand-area">
+        <div class="brand-orb"></div>
+        <img id="client-logo-sidebar" class="brand-logo" src="https://dummyimage.com/96x96/111827/d4af37.png&text=ST" alt="Logo Cliente" />
+      </div>
+
+      <nav class="saas-menu" id="dynamic-menu"></nav>
+
+      <div class="saas-profile" title="Perfil e SessÃ£o" style="display: flex; flex-direction: column; gap: 15px; align-items: center;">
+        <div class="avatar-sm">ST</div>
+        <button id="btn-logout" class="btn-icon danger" title="Desconectar do Sistema">
+          <i class="fa-solid fa-power-off"></i>
+        </button>
+      </div>
+    </aside>
+
+    <main class="saas-content" id="main-content-area">
+      
+      <section id="module-dashboard-leads" class="app-module" aria-labelledby="dashboard-leads-title">
+        <header class="module-header">
+          <div>
+            <p class="eyebrow">CaptaÃ§Ã£o e ConversÃ£o</p>
+            <h1 id="dashboard-leads-title">Dashboard de Leads</h1>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-ghost" type="button" id="btn-refresh-dashboard">
+              <i class="fa-solid fa-rotate"></i> Atualizar
+            </button>
+            <button class="btn btn-primary" type="button" data-module-open="inbox">
+              <i class="fa-solid fa-headset"></i> Abrir Atendimento
+            </button>
+          </div>
+        </header>
+
+        <div class="dashboard-scroll">
+          <div class="hero-panel">
+            <div>
+              <span class="status-pill">
+                <span class="live-dot"></span> OperaÃ§Ã£o em tempo real
+              </span>
+              <h2>Central inteligente de atendimento, vendas e automaÃ§Ãµes.</h2>
+              <p>Monitore leads, conversÃµes, tempo de resposta e receita gerada na sua operaÃ§Ã£o.</p>
+            </div>
+            <div class="hero-metrics">
+              <div>
+                <strong id="hero-score">0%</strong>
+                <span>EficiÃªncia operacional</span>
+              </div>
+              <div>
+                <strong id="hero-ai">0</strong>
+                <span>AÃ§Ãµes de IA hoje</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card"><div class="kpi-icon accent"><i class="fa-solid fa-user-plus"></i></div><div><span>Leads recebidos</span><strong id="kpi-leads">0</strong><small>Ãšltimas 24h</small></div></article>
+            <article class="kpi-card"><div class="kpi-icon success"><i class="fa-solid fa-bullseye"></i></div><div><span>ConversÃµes</span><strong id="kpi-conversions">0</strong><small>Ganhas</small></div></article>
+            <article class="kpi-card"><div class="kpi-icon warning"><i class="fa-solid fa-comments"></i></div><div><span>Atendimentos ativos</span><strong id="kpi-active">0</strong><small>Em andamento</small></div></article>
+            <article class="kpi-card"><div class="kpi-icon primary"><i class="fa-solid fa-clock"></i></div><div><span>Tempo mÃ©dio resposta</span><strong id="kpi-response">0m</strong><small>Meta: < 5m</small></div></article>
+            <article class="kpi-card"><div class="kpi-icon violet"><i class="fa-solid fa-users-gear"></i></div><div><span>EficiÃªncia equipe</span><strong id="kpi-efficiency">0%</strong><small>SLA + resoluÃ§Ãµes</small></div></article>
+            <article class="kpi-card"><div class="kpi-icon money"><i class="fa-solid fa-sack-dollar"></i></div><div><span>Receita gerada</span><strong id="kpi-revenue">R$ 0</strong><small>Pipeline fechado</small></div></article>
+          </div>
+
+          <div class="analytics-grid">
+            <article class="premium-card">
+              <div class="card-heading"><div><p class="eyebrow">Performance</p><h3>Volume por canal</h3></div><i class="fa-solid fa-signal"></i></div>
+              <div class="channel-list">
+                <div class="channel-row"><span><i class="fa-brands fa-whatsapp"></i> WhatsApp</span><div class="bar"><div style="width: 78%"></div></div><strong>78%</strong></div>
+                <div class="channel-row"><span><i class="fa-brands fa-instagram"></i> Instagram</span><div class="bar"><div style="width: 42%"></div></div><strong>42%</strong></div>
+              </div>
+            </article>
+            <article class="premium-card">
+              <div class="card-heading"><div><p class="eyebrow">InteligÃªncia Artificial</p><h3>Insights operacionais</h3></div><i class="fa-solid fa-brain"></i></div>
+              <ul class="insight-list" id="dashboard-insights"></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="module-dashboard-agendamentos" class="app-module" aria-labelledby="dashboard-agendamentos-title">
+        <header class="module-header">
+          <div>
+            <p class="eyebrow">GestÃ£o e Fluxo</p>
+            <h1 id="dashboard-agendamentos-title">Dashboard de Agendamentos</h1>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-ghost" type="button" id="btn-refresh-agenda-dash">
+              <i class="fa-solid fa-rotate"></i> Atualizar MÃ©tricas
+            </button>
+            <button class="btn btn-primary" type="button" data-module-open="agenda">
+              <i class="fa-solid fa-calendar-check"></i> Abrir Agenda
+            </button>
+          </div>
+        </header>
+
+        <div class="dashboard-scroll">
+          <div class="kpi-grid">
+            <article class="kpi-card"><div class="kpi-icon primary"><i class="fa-solid fa-calendar-day"></i></div><div><span>Consultas Hoje</span><strong id="kpi-consultas-hoje">0</strong><small>Agendadas</small></div></article>
+            <article class="kpi-card"><div class="kpi-icon success"><i class="fa-solid fa-check-double"></i></div><div><span>Confirmadas</span><strong id="kpi-consultas-confirmadas">0</strong><small>Pelo Bot via WhatsApp</small></div></article>
+            <article class="kpi-card"><div class="kpi-icon danger"><i class="fa-solid fa-calendar-xmark"></i></div><div><span>Cancelamentos</span><strong id="kpi-consultas-canceladas">0</strong><small>Ãšltimas 24h</small></div></article>
+            <article class="kpi-card"><div class="kpi-icon violet"><i class="fa-solid fa-user-check"></i></div><div><span>Comparecimento</span><strong id="kpi-comparecimento">0%</strong><small>MÃ©dia semanal</small></div></article>
+          </div>
+          
+          <div class="analytics-grid">
+            <article class="premium-card">
+              <div class="card-heading"><div><p class="eyebrow">Status da Agenda</p><h3>OcupaÃ§Ã£o de HorÃ¡rios</h3></div><i class="fa-solid fa-calendar-week"></i></div>
+              <div class="channel-list">
+                <div class="channel-row"><span><i class="fa-solid fa-sun"></i> ManhÃ£</span><div class="bar"><div style="width: 85%"></div></div><strong>85%</strong></div>
+                <div class="channel-row"><span><i class="fa-solid fa-cloud-sun"></i> Tarde</span><div class="bar"><div style="width: 60%"></div></div><strong>60%</strong></div>
+                <div class="channel-row"><span><i class="fa-solid fa-moon"></i> Noite</span><div class="bar"><div style="width: 20%"></div></div><strong>20%</strong></div>
+              </div>
+            </article>
+            <article class="premium-card" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--text-muted);">
+              <i class="fa-solid fa-robot" style="font-size: 40px; margin-bottom: 15px; color: var(--accent);"></i>
+              <h3>Assistente de MarcaÃ§Ã£o Ativo</h3>
+              <p>O n8n estÃ¡ processando e confirmando os agendamentos de forma autÃ´noma via WhatsApp.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="module-inbox" class="app-module" aria-labelledby="inbox-title">
+        <div class="crm-container">
+          <aside class="chat-list-column">
+            <header class="column-header">
+              <div><p class="eyebrow">Omnichannel</p><h2 id="inbox-title">Atendimentos</h2></div>
+              <button class="btn-icon" type="button" id="btn-new-conversation"><i class="fa-solid fa-plus"></i></button>
+            </header>
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input id="conversation-search" type="search" placeholder="Buscar contato ou mensagem..." autocomplete="off" />
+            </div>
+            <div class="inbox-filter">
+              <button class="filter-btn active" type="button" data-filter="all">Todos</button>
+              <button class="filter-btn" type="button" data-filter="open">Abertos</button>
+              <button class="filter-btn" type="button" data-filter="pending">Pendentes</button>
+              <button class="filter-btn" type="button" data-filter="resolved">Resolvidos</button>
+            </div>
+            <div id="conversations-list" class="conversations-list"></div>
+          </aside>
+
+          <section class="chat-window-column">
+            <header class="chat-header">
+              <div class="chat-header-info">
+                <h3 id="active-contact-name">Selecione uma conversa</h3>
+                <p id="active-contact-meta">Nenhum atendimento selecionado</p>
+              </div>
+              <div class="chat-header-actions">
+                <select id="assign-select" class="assign-select">
+                  <option>Ana Sales</option><option>Bruno CX</option><option>Carla Suporte</option><option>IA Copilot</option>
+                </select>
+                <button class="btn-icon" type="button" id="btn-ai-summary" title="Resumo IA"><i class="fa-solid fa-sparkles"></i></button>
+                <button class="btn-icon" type="button" id="btn-resolve-conversation" title="Resolver"><i class="fa-solid fa-circle-check"></i></button>
+              </div>
+            </header>
+
+            <div id="chat-history" class="chat-history">
+              <div class="empty-state"><i class="fa-regular fa-comments"></i><p>Selecione uma conversa para iniciar.</p></div>
+            </div>
+
+            <div class="macros-bar">
+              <button class="macro-tag" type="button" data-macro="OlÃ¡! Sou da Supreme Tech. Como posso te ajudar hoje?">SaudaÃ§Ã£o</button>
+              <button class="macro-tag" type="button" data-macro="Perfeito. Vou verificar isso para vocÃª agora.">Verificar</button>
+              <button class="macro-tag ai" type="button" id="btn-ai-suggestion">Sugerir com IA</button>
+            </div>
+
+            <footer id="input-area" class="chat-input-area">
+              <div class="input-tools">
+                <button class="btn-attach" type="button"><i class="fa-solid fa-paperclip"></i></button>
+                <label class="toggle-internal" title="Nota interna">
+                  <input id="toggle-note" type="checkbox" />
+                  <i class="fa-solid fa-lock"></i>
+                </label>
+              </div>
+              <textarea id="msg-input" placeholder="Digite sua mensagem ao cliente..." rows="1"></textarea>
+              <button id="btn-send" class="btn-send" type="button"><i class="fa-solid fa-paper-plane"></i></button>
+            </footer>
+          </section>
+
+          <aside class="crm-details-column">
+            <section class="crm-section profile-card">
+              <div class="contact-avatar-lg" id="details-avatar">ST</div>
+              <h3 id="details-name">Contato</h3>
+              <p id="details-company">Empresa</p>
+              <div class="tag-row" id="details-tags"></div>
+            </section>
+            <section class="crm-section">
+              <h3>Dados inteligentes</h3>
+              <div class="info-row"><span>Canal</span><strong id="details-channel">-</strong></div>
+              <div class="info-row"><span>Telefone</span><strong id="details-phone">-</strong></div>
+              <div class="info-row"><span>Valor</span><strong id="details-value">-</strong></div>
+              <div class="info-row"><span>Sentimento</span><strong id="details-sentiment">-</strong></div>
+            </section>
+            <section class="crm-section ai-panel">
+              <h3><i class="fa-solid fa-brain"></i> Copilot IA</h3>
+              <p id="ai-summary-output">Gere um resumo automÃ¡tico para visualizar o contexto da conversa.</p>
+              <button class="btn btn-secondary full" type="button" id="btn-analyze-sentiment">
+                <i class="fa-solid fa-face-smile"></i> Analisar sentimento
+              </button>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section id="module-crm" class="app-module" aria-labelledby="crm-title">
+        <header class="module-header">
+          <div><p class="eyebrow">Pipeline comercial</p><h1 id="crm-title">CRM Visual</h1></div>
+          <div class="header-actions">
+            <button class="btn btn-ghost" type="button" id="btn-add-opportunity"><i class="fa-solid fa-plus"></i> Nova oportunidade</button>
+          </div>
+        </header>
+        <div id="kanban-board" class="kanban-board"></div>
+      </section>
+
+      <section id="module-automations" class="app-module" aria-labelledby="automation-title">
+        <header class="module-header">
+          <div><p class="eyebrow">Fluxos inteligentes</p><h1 id="automation-title">AutomaÃ§Ãµes</h1></div>
+          <div class="header-actions">
+            <button class="btn btn-primary" type="button" id="btn-create-automation"><i class="fa-solid fa-wand-magic-sparkles"></i> Criar automaÃ§Ã£o</button>
+          </div>
+        </header>
+        <div class="module-scroll">
+          <div class="automation-grid" id="automation-grid"></div>
+          <article class="premium-card flow-card">
+            <div class="card-heading"><div><p class="eyebrow">Builder visual</p><h3>Exemplo de fluxo</h3></div><i class="fa-solid fa-code-branch"></i></div>
+            <div class="flow-line">
+              <div class="flow-node trigger"><i class="fa-brands fa-whatsapp"></i> Novo lead</div><div class="flow-arrow"></div>
+              <div class="flow-node ai-node"><i class="fa-solid fa-brain"></i> IA sugere resposta</div><div class="flow-arrow"></div>
+              <div class="flow-node success-node"><i class="fa-solid fa-diagram-project"></i> Criar oportunidade</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="module-management" class="app-module" aria-labelledby="management-title">
+        <header class="module-header">
+          <div><p class="eyebrow">Backoffice</p><h1 id="management-title">GestÃ£o Empresarial</h1></div>
+          <div class="header-actions"><button class="btn btn-ghost" type="button" id="btn-export-report"><i class="fa-solid fa-file-export"></i> Exportar</button></div>
+        </header>
+        <div class="module-scroll">
+          <div class="management-grid">
+            <article class="kpi-card"><div class="kpi-icon money"><i class="fa-solid fa-receipt"></i></div><div><span>MRR contratado</span><strong>R$ 48.900</strong></div></article>
+            <article class="kpi-card"><div class="kpi-icon success"><i class="fa-solid fa-file-signature"></i></div><div><span>Contratos ativos</span><strong>23</strong></div></article>
+            <article class="kpi-card"><div class="kpi-icon warning"><i class="fa-solid fa-triangle-exclamation"></i></div><div><span>CobranÃ§as</span><strong>4 pendentes</strong></div></article>
+          </div>
+          <div class="table-card">
+            <div class="card-heading"><div><p class="eyebrow">Contratos</p><h3>Base empresarial</h3></div><i class="fa-solid fa-building"></i></div>
+            <div class="table-wrapper">
+              <table class="tech-table">
+                <thead><tr><th>Cliente</th><th>Plano</th><th>Status</th><th>MRR</th><th>Vencimento</th></tr></thead>
+                <tbody id="contracts-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="module-agenda" class="app-module" aria-labelledby="agenda-title">
+        <header class="module-header">
+          <div>
+            <p class="eyebrow">Operacional</p>
+            <h1 id="agenda-title">Agenda Inteligente</h1>
+          </div>
+          <div class="header-actions">
+            <div class="agenda-view-switch" role="tablist" aria-label="VisualizaÃ§Ã£o">
+              <button type="button" class="filter-btn active" data-agenda-view="day">Dia</button>
+              <button type="button" class="filter-btn" data-agenda-view="week">Semana</button>
+              <button type="button" class="filter-btn" data-agenda-view="month">MÃªs</button>
+            </div>
+            <button class="btn btn-ghost" type="button" id="btn-agenda-prev" title="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="btn btn-ghost" type="button" id="btn-agenda-today">Hoje</button>
+            <button class="btn btn-ghost" type="button" id="btn-agenda-next" title="PrÃ³ximo"><i class="fa-solid fa-chevron-right"></i></button>
+            <button class="btn btn-primary" type="button" id="btn-novo-agendamento"><i class="fa-solid fa-plus"></i> Novo agendamento</button>
+          </div>
+        </header>
+        <div class="module-scroll">
+          <div class="agenda-toolbar">
+            <h3 id="agenda-period-label">â€”</h3>
+            <div class="agenda-legend">
+              <span><i class="dot status-confirmado"></i> Confirmado</span>
+              <span><i class="dot status-pendente"></i> Pendente</span>
+              <span><i class="dot status-cancelado"></i> Cancelado</span>
+              <span><i class="dot status-realizado"></i> Realizado</span>
+            </div>
+          </div>
+          <div id="agenda-grid-container" class="agenda-grid-container"></div>
+        </div>
+      </section>
+
+      <section id="module-pedidos" class="app-module" aria-labelledby="pedidos-title">
+        <header class="module-header">
+          <div><p class="eyebrow">Operacional</p><h1 id="pedidos-title">Delivery e Mesas</h1></div>
+        </header>
+        <div class="module-scroll">
+          <div class="premium-card" style="text-align: center; padding: 60px; color: var(--text-muted);">
+            <i class="fa-solid fa-motorcycle" style="font-size: 40px; color: var(--accent); margin-bottom: 20px;"></i>
+            <h3>MÃ³dulo de Delivery Ativo</h3>
+            <p>Seus pedidos do WhatsApp cairÃ£o diretamente nesta tela.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="module-cardapio" class="app-module">
+        <header class="module-header"><div><p class="eyebrow">Estoque</p><h1>GestÃ£o de CardÃ¡pio</h1></div></header>
+      </section>
+
+      <section id="module-settings" class="app-module" aria-labelledby="settings-title">
+        <header class="module-header">
+          <div><p class="eyebrow">AdministraÃ§Ã£o</p><h1 id="settings-title">ConfiguraÃ§Ãµes</h1></div>
+        </header>
+        <div class="module-scroll">
+          <div class="settings-grid">
+            <article class="settings-card white-label-card">
+              <h3><i class="fa-solid fa-paint-brush"></i> Identidade Visual White-Label</h3>
+              <div class="crm-field">
+                <label for="wl-logo-file">Upload da logomarca</label>
+                <div class="file-upload-wrapper">
+                  <input type="file" id="wl-logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="file-input-tech" />
+                  <label for="wl-logo-file" class="file-btn"><i class="fa-solid fa-upload"></i> Escolher</label>
+                  <span id="file-name-display">Nenhum selecionado</span>
+                </div>
+              </div>
+              <div class="crm-field">
+                <label for="wl-logo-url">Ou URL da logomarca</label>
+                <input type="url" id="wl-logo-url" class="form-control-sm" placeholder="https://site.com/logo.png" />
+              </div>
+              <div class="color-pickers-row">
+                <div class="crm-field"><label for="wl-bg">Fundo</label><input type="color" id="wl-bg" class="color-picker-lg" value="#070B16" /></div>
+                <div class="crm-field"><label for="wl-primary">PrimÃ¡ria</label><input type="color" id="wl-primary" class="color-picker-lg" value="#D4AF37" /></div>
+                <div class="crm-field"><label for="wl-accent">AÃ§Ã£o</label><input type="color" id="wl-accent" class="color-picker-lg" value="#00D2FF" /></div>
+              </div>
+              <button class="btn btn-primary glow-effect mt-20" type="button" id="btn-apply-whitelabel"><i class="fa-solid fa-save"></i> Aplicar identidade</button>
+            </article>
+
+            <article class="settings-card">
+              <h3><i class="fa-solid fa-server"></i> ConexÃ£o Backend Proxy</h3>
+              <div class="crm-field"><label for="backend-url">URL do Webhook (n8n)</label><input type="url" id="backend-url" class="form-control-sm" /></div>
+              <div class="crm-field"><label for="chatwoot-account">Account ID Chatwoot</label><input type="text" id="chatwoot-account" class="form-control-sm" /></div>
+              <button class="btn btn-secondary mt-20" type="button" id="btn-save-backend"><i class="fa-solid fa-shield-halved"></i> Salvar conexÃ£o segura</button>
+            </article>
+
+            <article class="settings-card">
+              <h3><i class="fa-solid fa-robot"></i> InteligÃªncia Artificial</h3>
+              <div class="crm-field">
+                <label for="ai-tone">Tom de voz</label>
+                <select id="ai-tone" class="form-control-sm">
+                  <option>Consultivo e premium</option><option>Objetivo e tÃ©cnico</option><option>Comercial</option><option>Suporte humanizado</option>
+                </select>
+              </div>
+              <div class="crm-field">
+                <label for="ai-autosummary">Resumo automÃ¡tico</label>
+                <select id="ai-autosummary" class="form-control-sm"><option>Ativado</option><option>Desativado</option></select>
+              </div>
+              <button class="btn btn-secondary mt-20" type="button" id="btn-save-ai"><i class="fa-solid fa-brain"></i> Salvar IA</button>
+            </article>
+
+            <article class="settings-card equipe-card" id="equipe-card" style="grid-column: 1 / -1;">
+              <div class="equipe-card-header">
+                <h3><i class="fa-solid fa-users-gear"></i> Equipe</h3>
+                <button class="btn btn-primary" type="button" id="btn-adicionar-funcionario" data-requires-master>
+                  <i class="fa-solid fa-user-plus"></i> Adicionar FuncionÃ¡rio
+                </button>
+              </div>
+              <p class="equipe-card-sub">Cadastre colaboradores e defina o nÃ­vel de acesso de cada um aos mÃ³dulos do painel.</p>
+              <div class="table-wrapper">
+                <table class="tech-table equipe-table">
+                  <thead>
+                    <tr>
+                      <th>Nome</th>
+                      <th>E-mail</th>
+                      <th>Perfil</th>
+                      <th>MÃ³dulos liberados</th>
+                      <th style="width: 160px;">AÃ§Ãµes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="equipe-table-body"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="tech-toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ============ MODAL: AGENDAMENTO ============ -->
+  <div class="supreme-modal" id="modal-agendamento" aria-hidden="true">
+    <div class="supreme-modal-backdrop" data-close-modal="modal-agendamento"></div>
+    <div class="supreme-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-agendamento-title">
+      <header class="supreme-modal-header">
+        <div>
+          <p class="eyebrow">Agenda</p>
+          <h3 id="modal-agendamento-title">Novo agendamento</h3>
+        </div>
+        <button class="btn-icon" type="button" data-close-modal="modal-agendamento" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+      </header>
+      <form id="form-agendamento" class="supreme-modal-body">
+        <input type="hidden" id="ag-id" />
+        <div class="form-row">
+          <div class="crm-field"><label for="ag-data">Data</label><input type="date" id="ag-data" class="form-control-sm" required /></div>
+          <div class="crm-field"><label for="ag-hora">Hora</label><input type="time" id="ag-hora" class="form-control-sm" required /></div>
+          <div class="crm-field"><label for="ag-duracao">DuraÃ§Ã£o (min)</label><input type="number" id="ag-duracao" class="form-control-sm" min="15" step="15" value="30" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="crm-field"><label for="ag-paciente">Nome do paciente / cliente</label><input type="text" id="ag-paciente" class="form-control-sm" required /></div>
+          <div class="crm-field"><label for="ag-telefone">Telefone</label><input type="tel" id="ag-telefone" class="form-control-sm" placeholder="+55 11 90000-0000" /></div>
+        </div>
+        <div class="form-row">
+          <div class="crm-field"><label for="ag-servico">ServiÃ§o</label><input type="text" id="ag-servico" class="form-control-sm" placeholder="Ex.: Consulta de avaliaÃ§Ã£o" required /></div>
+          <div class="crm-field"><label for="ag-profissional">Profissional responsÃ¡vel</label><input type="text" id="ag-profissional" class="form-control-sm" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="crm-field"><label for="ag-status">Status</label>
+            <select id="ag-status" class="form-control-sm">
+              <option value="pendente">Pendente</option>
+              <option value="confirmado">Confirmado</option>
+              <option value="realizado">Realizado</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+          </div>
+        </div>
+        <div class="crm-field"><label for="ag-observacoes">ObservaÃ§Ãµes</label><textarea id="ag-observacoes" class="form-control-sm" rows="3" placeholder="AnotaÃ§Ãµes internas, preparo, alergias, etc."></textarea></div>
+        <footer class="supreme-modal-footer">
+          <button type="button" class="btn btn-ghost danger" id="btn-excluir-agendamento" style="display:none;"><i class="fa-solid fa-trash"></i> Excluir</button>
+          <div style="flex:1;"></div>
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-agendamento">Cancelar</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Salvar</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: FUNCIONÃRIO ============ -->
+  <div class="supreme-modal" id="modal-funcionario" aria-hidden="true">
+    <div class="supreme-modal-backdrop" data-close-modal="modal-funcionario"></div>
+    <div class="supreme-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-funcionario-title">
+      <header class="supreme-modal-header">
+        <div>
+          <p class="eyebrow">Equipe</p>
+          <h3 id="modal-funcionario-title">Adicionar FuncionÃ¡rio</h3>
+        </div>
+        <button class="btn-icon" type="button" data-close-modal="modal-funcionario" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+      </header>
+      <form id="form-funcionario" class="supreme-modal-body">
+        <input type="hidden" id="func-id" />
+        <div class="form-row">
+          <div class="crm-field"><label for="func-nome">Nome</label><input type="text" id="func-nome" class="form-control-sm" required /></div>
+          <div class="crm-field"><label for="func-email">E-mail</label><input type="email" id="func-email" class="form-control-sm" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="crm-field"><label for="func-senha">Senha</label><input type="password" id="func-senha" class="form-control-sm" minlength="6" required /></div>
+          <div class="crm-field"><label for="func-perfil">Perfil</label>
+            <select id="func-perfil" class="form-control-sm">
+              <option value="admin">Admin</option>
+              <option value="atendente" selected>Atendente</option>
+            </select>
+          </div>
+        </div>
+        <div class="crm-field">
+          <label>PermissÃµes individuais (mÃ³dulos visÃ­veis)</label>
+          <div id="func-permissoes" class="permissoes-grid"></div>
+          <small style="color: var(--text-muted);">O perfil define um conjunto inicial. Ajuste mÃ³dulo a mÃ³dulo se necessÃ¡rio.</small>
+        </div>
+        <footer class="supreme-modal-footer">
+          <button type="button" class="btn btn-ghost danger" id="btn-excluir-funcionario" style="display:none;"><i class="fa-solid fa-trash"></i> Excluir</button>
+          <div style="flex:1;"></div>
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-funcionario">Cancelar</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Salvar</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+  </div>
+
+  <div id="admin-app" class="platform-area">
+<!-- TELA DE LOGIN MASTER -->
+    <div id="login-admin">
+        <button type="button" class="btn btn-logout portal-back" onclick="voltarPortal()">Voltar ao portal</button>
+        <div id="led-background">
+            <div class="led-line" style="left: 20%;"><div class="led-light" style="animation-delay: 1s; animation-duration: 3s;"></div></div>
+            <div class="led-line" style="left: 50%;"><div class="led-light gold" style="animation-delay: 0s; animation-duration: 4s;"></div></div>
+            <div class="led-line" style="left: 80%;"><div class="led-light" style="animation-delay: 2s; animation-duration: 2.5s;"></div></div>
+        </div>
+
+        <div class="admin-box">
+            <img src="https://dummyimage.com/160x60/0a0a0a/d4af37.png&text=Supreme+Tech" alt="Supreme-Tech Logo" class="logo-login" onerror="this.style.display='none'">
+            <h2>NÃ­vel Master</h2>
+            <p>Acesso Restrito - Supreme-Tech</p>
+            <form id="form-login" onsubmit="entrarAdmin(event)">
+                <input type="password" id="admin-senha" class="form-control" placeholder="Senha Mestra" required>
+                <button type="submit" class="btn btn-primary" style="margin-top: 15px;">Acessar Central</button>
+            </form>
+            <div id="erro-login" class="error-msg">Acesso Negado. Senha incorreta.</div>
+        </div>
+    </div>
+
+    <!-- PAINEL ADMIN PANEL -->
+    <div id="admin-panel">
+        <div class="sidebar">
+            <div class="logo-area-sidebar">
+                <img src="https://dummyimage.com/80x80/0a0a0a/d4af37.png&text=ST" alt="Logo" class="logo-sidebar" onerror="this.style.display='none'">
+                <span>SuperAdmin</span>
+            </div>
+            <p class="menu-tag">CONTROLE GERAL</p>
+            <div class="menu-item active" onclick="navegarAdmin('sec-visao', this)">ðŸ“Š VisÃ£o Geral</div>
+            <div class="menu-item" onclick="navegarAdmin('sec-clientes', this)">ðŸ¢ Empresas</div>
+            <div class="menu-item" onclick="navegarAdmin('sec-novo', this)">âž• Cadastrar Empresa</div>
+            <div class="menu-item" onclick="navegarAdmin('sec-planos', this)">ðŸ“¦ Planos</div>
+        </div>
+
+        <div class="main-content">
+            <div class="header-dash">
+                <h1>Painel de Controle da Franquia</h1>
+                <button class="btn btn-logout" onclick="sairAdmin()">Bloquear Sistema</button>
+            </div>
+
+            <div id="sec-visao" class="section-panel active">
+                <div class="stats-grid">
+                    <div class="stat-card"><h3>Clientes Ativos</h3><div class="value">0</div></div>
+                    <div class="stat-card"><h3>RobÃ´s Suspensos</h3><div class="value" style="color: var(--danger);">0</div></div>
+                    <div class="stat-card" style="border-top-color: var(--success);"><h3>Receita Mensal (MRR)</h3><div class="value" style="color: var(--success);">R$ 0,00</div></div>
+                </div>
+            </div>
+
+            <div id="sec-clientes" class="section-panel">
+                <div class="box-panel">
+                    <div class="box-header" style="flex-wrap:wrap; gap:12px;">
+                        <h2>GestÃ£o de Empresas</h2>
+                        <input type="text" id="busca-cliente" placeholder="ðŸ” Buscar por nome, e-mail ou instÃ¢ncia..." class="form-control" style="flex: 1; max-width: 380px;" onkeyup="renderizarTabela()">
+                        <select id="filtro-status" class="form-control" style="width:auto; max-width:200px;" onchange="renderizarTabela()">
+                            <option value="">Todos os status</option>
+                            <option value="ativo">ðŸŸ¢ Ativos</option>
+                            <option value="suspenso">ðŸŸ  Suspensos</option>
+                            <option value="cancelado">âš« Cancelados</option>
+                        </select>
+                        <button class="btn btn-primary" style="width: auto;" onclick="navegarAdmin('sec-novo', document.querySelectorAll('.menu-item')[2])">+ Nova Empresa</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr><th>ID</th><th>Empresa</th><th>E-mail</th><th>InstÃ¢ncia</th><th>MÃ³dulos</th><th>Plano</th><th>Status</th><th>AÃ§Ãµes</th></tr>
+                            </thead>
+                            <tbody id="tabela-clientes"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sec-novo" class="section-panel">
+                <div class="box-panel" style="max-width: 800px;">
+                    <div class="box-header"><h2>Cadastrar Nova Empresa</h2></div>
+                    <form id="form-novo-cliente" onsubmit="cadastrarCliente(event)">
+                        <div class="input-group"><label>Nome da Empresa</label><input type="text" name="nome_empresa" class="form-control" required></div>
+                        <div class="row-inputs">
+                            <div class="input-group"><label>E-mail de Acesso</label><input type="email" name="email_cliente" class="form-control" required></div>
+                            <div class="input-group"><label>InstÃ¢ncia (Evolution)</label><input type="text" name="nome_instancia" class="form-control" required></div>
+                        </div>
+                        
+                        <!-- CHECKBOXES DE MÃ“DULOS (UNIFICAÃ‡ÃƒO) -->
+                        <div class="input-group">
+                            <label>MÃ³dulos Liberados no Painel do Cliente</label>
+                            <div class="checkbox-grid">
+                                <label class="check-item"><input type="checkbox" name="modulos_selecionados" value="dashboard" checked> ðŸ“Š Dashboard</label>
+                                <label class="check-item"><input type="checkbox" name="modulos_selecionados" value="inbox" checked> ðŸ’¬ Atendimentos</label>
+                                <label class="check-item"><input type="checkbox" name="modulos_selecionados" value="crm"> ðŸŽ¯ CRM Visual</label>
+                                <label class="check-item"><input type="checkbox" name="modulos_selecionados" value="agenda"> ðŸ“… Agenda (IA)</label>
+                                <label class="check-item"><input type="checkbox" name="modulos_selecionados" value="pedidos"> ðŸ” Delivery</label>
+                                <label class="check-item"><input type="checkbox" name="modulos_selecionados" value="automations"> ðŸ¤– AutomaÃ§Ãµes</label>
+                                <label class="check-item"><input type="checkbox" name="modulos_selecionados" value="management"> ðŸ¢ GestÃ£o</label>
+                                <label class="check-item"><input type="checkbox" name="modulos_selecionados" value="settings" checked> âš™ï¸ Configs</label>
+                            </div>
+                        </div>
+
+                        <div class="row-inputs">
+                            <div class="input-group"><label>Plano</label><select name="plano" id="cadastro-plano" class="form-control" data-target-form="form-novo-cliente"></select></div>
+                            <div class="input-group"><label>Setup (R$)</label><input type="number" step="0.01" name="valor_implantacao" class="form-control" required></div>
+                            <div class="input-group"><label>Mensalidade (R$)</label><input type="number" step="0.01" name="valor_mensalidade" class="form-control" required></div>
+                        </div>
+                        <div class="row-inputs">
+                            <div class="input-group"><label>CNPJ</label><input type="text" name="extra_cnpj" class="form-control" placeholder="00.000.000/0001-00"></div>
+                            <div class="input-group"><label>ResponsÃ¡vel</label><input type="text" name="extra_responsavel" class="form-control"></div>
+                            <div class="input-group"><label>Telefone</label><input type="text" name="extra_telefone" class="form-control"></div>
+                            <div class="input-group"><label>Vencimento</label><input type="date" name="extra_vencimento" class="form-control"></div>
+                        </div>
+                        <div class="input-group"><label>ObservaÃ§Ãµes</label><textarea name="extra_observacoes" class="form-control" rows="2"></textarea></div>
+                        <div class="row-inputs" style="align-items: flex-end;">
+                            <div class="input-group"><label>Senha Inicial</label><input type="text" id="senha-gerada" name="senha" class="form-control" readonly required></div>
+                            <button type="button" class="btn-action" onclick="gerarSenha()">GERAR SENHA</button>
+                            <button type="submit" class="btn-salvar">CRIAR CONTA</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- SEÃ‡ÃƒO PLANOS -->
+            <div id="sec-planos" class="section-panel">
+                <div class="box-panel" style="margin-bottom: 25px;">
+                    <div class="box-header"><h2 id="titulo-form-plano">Cadastrar Plano</h2></div>
+                    <form id="form-plano" onsubmit="salvarPlano(event)">
+                        <input type="hidden" id="plano-id">
+                        <div class="row-inputs">
+                            <div class="input-group"><label>Nome do Plano</label><input type="text" id="plano-nome" class="form-control" required placeholder="Ex: Supreme Pro"></div>
+                            <div class="input-group"><label>Valor Mensal (R$)</label><input type="number" step="0.01" id="plano-valor" class="form-control" required></div>
+                        </div>
+                        <div class="input-group">
+                            <label>MÃ³dulos IncluÃ­dos no Plano</label>
+                            <div class="checkbox-grid" id="plano-modulos-grid">
+                                <label class="check-item"><input type="checkbox" value="dashboard"> ðŸ“Š Dashboard</label>
+                                <label class="check-item"><input type="checkbox" value="inbox"> ðŸ’¬ Atendimentos</label>
+                                <label class="check-item"><input type="checkbox" value="crm"> ðŸŽ¯ CRM Visual</label>
+                                <label class="check-item"><input type="checkbox" value="agenda"> ðŸ“… Agenda (IA)</label>
+                                <label class="check-item"><input type="checkbox" value="pedidos"> ðŸ” Delivery</label>
+                                <label class="check-item"><input type="checkbox" value="automations"> ðŸ¤– AutomaÃ§Ãµes</label>
+                                <label class="check-item"><input type="checkbox" value="management"> ðŸ¢ GestÃ£o</label>
+                                <label class="check-item"><input type="checkbox" value="settings"> âš™ï¸ Configs</label>
+                            </div>
+                        </div>
+                        <div class="input-group"><label>DescriÃ§Ã£o</label><textarea id="plano-descricao" class="form-control" rows="2"></textarea></div>
+                        <div style="display:flex; gap:10px;">
+                            <button type="submit" class="btn-salvar" style="padding:12px 20px;">SALVAR PLANO</button>
+                            <button type="button" class="btn-action" onclick="resetFormPlano()">LIMPAR</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="box-panel">
+                    <div class="box-header"><h2>Planos Cadastrados</h2></div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>Nome</th><th>Valor</th><th>MÃ³dulos</th><th>Empresas</th><th>AÃ§Ãµes</th></tr></thead>
+                            <tbody id="tabela-planos"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL EDIÃ‡ÃƒO -->
+    <div id="modal-edicao">
+        <div class="modal-content">
+            <button type="button" onclick="fecharModalEdicao()" style="position: absolute; top: 15px; right: 20px; background: transparent; border: none; color: #fff; font-size: 20px; cursor: pointer;">âœ–</button>
+            <h2 style="color: var(--primary);">Editar Cliente</h2>
+            <form id="form-editar-cliente" onsubmit="salvarEdicao(event)">
+                <input type="hidden" id="edit-id">
+                <div class="input-group"><label>Nome</label><input type="text" id="edit-nome" class="form-control"></div>
+                <div class="row-inputs">
+                    <div class="input-group"><label>E-mail</label><input type="email" id="edit-email" class="form-control"></div>
+                    <div class="input-group"><label>InstÃ¢ncia</label><input type="text" id="edit-instancia" class="form-control"></div>
+                </div>
+                <!-- CHECKBOXES NO MODAL DE EDIÃ‡ÃƒO -->
+                <div class="input-group">
+                    <label>MÃ³dulos Liberados</label>
+                    <div class="checkbox-grid">
+                        <label class="check-item"><input type="checkbox" name="modulos_selecionados" value="dashboard"> ðŸ“Š Dash</label>
+                        <label class="check-item"><input type="checkbox" name="modulos_selecionados" value="inbox"> ðŸ’¬ Atendimentos</label>
+                        <label class="check-item"><input type="checkbox" name="modulos_selecionados" value="crm"> ðŸŽ¯ CRM</label>
+                        <label class="check-item"><input type="checkbox" name="modulos_selecionados" value="agenda"> ðŸ“… Agenda</label>
+                        <label class="check-item"><input type="checkbox" name="modulos_selecionados" value="pedidos"> ðŸ” Delivery</label>
+                        <label class="check-item"><input type="checkbox" name="modulos_selecionados" value="automations"> ðŸ¤– AutomaÃ§Ãµes</label>
+                        <label class="check-item"><input type="checkbox" name="modulos_selecionados" value="management"> ðŸ¢ GestÃ£o</label>
+                        <label class="check-item"><input type="checkbox" name="modulos_selecionados" value="settings"> âš™ï¸ Configs</label>
+                    </div>
+                </div>
+                <div class="row-inputs">
+                    <div class="input-group"><label>Plano</label><select id="edit-plano" class="form-control" data-target-form="form-editar-cliente"></select></div>
+                    <div class="input-group"><label>Setup (R$)</label><input type="number" step="0.01" id="edit-setup" class="form-control"></div>
+                    <div class="input-group"><label>Mensalidade (R$)</label><input type="number" step="0.01" id="edit-mensalidade" class="form-control"></div>
+                </div>
+                <div class="row-inputs">
+                    <div class="input-group"><label>CNPJ</label><input type="text" id="edit-cnpj" class="form-control"></div>
+                    <div class="input-group"><label>ResponsÃ¡vel</label><input type="text" id="edit-responsavel" class="form-control"></div>
+                    <div class="input-group"><label>Telefone</label><input type="text" id="edit-telefone" class="form-control"></div>
+                    <div class="input-group"><label>Vencimento</label><input type="date" id="edit-vencimento" class="form-control"></div>
+                </div>
+                <div class="input-group"><label>Senha</label><input type="text" id="edit-senha" class="form-control"></div>
+                <div class="input-group"><label>ObservaÃ§Ãµes</label><textarea id="edit-observacoes" class="form-control" rows="2"></textarea></div>
+                <button type="submit" class="btn-salvar" style="padding:12px 20px;">SALVAR ALTERAÃ‡Ã•ES</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
